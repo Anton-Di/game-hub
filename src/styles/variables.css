@@ -1,0 +1,26 @@
+:root {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #12122a;
+    --bg-card: #1a1a3e;
+    --neon-green: #00ff88;
+    --neon-green-dim: #00cc6a;
+    --neon-green-glow: rgba(0, 255, 136, 0.3);
+    --neon-red: #ff3355;
+    --neon-orange: #ff8800;
+    --neon-blue: #00aaff;
+    --neon-yellow: #ffdd00;
+    --text-primary: #f0f0f0;
+    --text-secondary: #8888aa;
+    --text-dim: #555577;
+    --border-color: #2a2a5a;
+    --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Courier New', monospace;
+    --shadow-neon: 0 0 20px rgba(0, 255, 136, 0.15);
+    --shadow-neon-strong: 0 0 40px rgba(0, 255, 136, 0.25);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+}

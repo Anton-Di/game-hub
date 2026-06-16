@@ -1,0 +1,244 @@
+/* ─── Screen switching ─── */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ─── Game UI switching ─── */
+.game-ui {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.game-ui.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ─── Game wrapper ─── */
+#game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    max-width: 520px;
+    height: 100vh;
+    max-height: 800px;
+    padding: 12px;
+    position: relative;
+}
+
+/* ─── Header ─── */
+#game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 8px 4px 12px;
+    flex-shrink: 0;
+}
+
+.game-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+}
+
+/* ─── Main / Canvas ─── */
+#game-main {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+}
+
+#canvas-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 496px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.5),
+        inset 0 0 60px rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--border-color);
+}
+
+#canvas-container::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: var(--radius-md);
+    padding: 2px;
+    background: linear-gradient(135deg, var(--neon-green-glow), transparent, var(--neon-blue));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.5;
+    z-index: 1;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-secondary);
+    image-rendering: pixelated;
+}
+
+/* ─── Footer ─── */
+#game-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px 4px 8px;
+    flex-shrink: 0;
+}
+
+.level-indicator, .speed-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.level-label, .speed-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.level-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color: var(--neon-blue);
+    text-shadow: 0 0 8px rgba(0, 170, 255, 0.3);
+}
+
+.speed-bar {
+    width: 100px;
+    height: 6px;
+    background: var(--bg-card);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.speed-fill {
+    display: block;
+    height: 100%;
+    width: 5%;
+    background: linear-gradient(90deg, var(--neon-green), var(--neon-yellow));
+    border-radius: 3px;
+    transition: width var(--transition-normal);
+}
+
+/* ─── Score ─── */
+.score-container {
+    display: flex;
+    gap: 12px;
+}
+
+.score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 4px 14px;
+    min-width: 70px;
+}
+
+.score-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+}
+
+.score-value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green-glow);
+    line-height: 1.3;
+}
+
+/* ─── Back button ─── */
+.btn-back {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.btn-back:hover {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+    background: linear-gradient(135deg, var(--neon-green), var(--neon-green-dim));
+    color: #000;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 36px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 20px var(--neon-green-glow);
+    transition: all var(--transition-fast);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 40px var(--neon-green-glow);
+    transform: scale(1.05);
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 24px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}

@@ -1,0 +1,302 @@
+/* ═══════════════════════════════════════════════════════
+   Tetris UI
+   ═══════════════════════════════════════════════════════ */
+
+#tetris-ui {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+#tetris-ui.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── Wrapper ─────────────────────────────────────────── */
+
+#tetris-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-width: 480px;
+    max-height: 860px;
+    margin: 0 auto;
+    padding: 10px 12px;
+    gap: 10px;
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+
+#tetris-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-neon);
+    flex-shrink: 0;
+}
+
+#tetris-header .game-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+#tetris-header .score-container {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+/* ─── Кнопка звука ─────────────────────────────────────── */
+
+.btn-sound {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s, opacity 0.15s;
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.8;
+}
+
+.btn-sound:hover {
+    background: var(--bg-hover);
+    opacity: 1;
+}
+
+.btn-sound.muted {
+    opacity: 0.5;
+}
+
+.btn-sound.muted:hover {
+    opacity: 0.7;
+}
+
+/* ─── Body: доска + боковая панель ───────────────────── */
+
+#tetris-body {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    justify-content: center;
+    min-height: 0;
+}
+
+#tetris-main {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* ─── Canvas container (10×20) ────────────────────────── */
+
+#tetris-canvas-container {
+    position: relative;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 10 / 20;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow:
+        0 0 40px rgba(0, 255, 136, 0.08),
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 0 80px rgba(0, 0, 0, 0.25);
+    border: 2px solid var(--border-color);
+}
+
+#tetris-canvas-container::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: var(--radius-md);
+    padding: 2px;
+    background: linear-gradient(160deg, var(--neon-green-glow), transparent 40%, var(--neon-blue));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.65;
+    z-index: 1;
+}
+
+#tetris-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #0a0a1a;
+}
+
+/* ─── Sidebar ─────────────────────────────────────────── */
+
+#tetris-sidebar {
+    flex: 0 0 108px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+.tetris-panel {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.tetris-panel h3 {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0 0 8px 0;
+}
+
+.tetris-preview-canvas {
+    display: block;
+    margin: 0 auto;
+    width: 72px;
+    height: 72px;
+    background: #0a0a1a;
+    border-radius: 6px;
+    border: 1px solid rgba(42, 42, 90, 0.8);
+}
+
+.tetris-panel-stats {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 8px;
+}
+
+.tetris-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.tetris-stat .stat-label {
+    font-size: 0.55rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.tetris-stat .stat-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    line-height: 1;
+}
+
+.tetris-panel-stats .tetris-stat:first-child .stat-value {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 170, 255, 0.3);
+}
+
+.tetris-panel-stats .tetris-stat:last-child .stat-value {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green-glow);
+}
+
+/* ─── Overlay styles ──────────────────────────────────── */
+
+#tetris-start .tetris-icon,
+#tetris-gameover .gameover-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+#tetris-start .controls-hint {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 12px;
+}
+
+#tetris-start .controls-hint span {
+    white-space: nowrap;
+}
+
+/* ─── Final score (Game Over) ─────────────────────────── */
+
+#tetris-gameover .final-score-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+#tetris-gameover .final-score-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+#tetris-gameover .final-score-item .label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+#tetris-gameover .final-score-item .value {
+    color: var(--neon-green);
+    font-weight: 700;
+    font-size: 15px;
+    font-family: var(--font-mono);
+}
+
+/* ─── Responsive ──────────────────────────────────────── */
+
+@media (max-width: 420px) {
+    #tetris-wrapper {
+        padding: 6px 8px;
+        gap: 6px;
+    }
+
+    #tetris-body {
+        gap: 8px;
+    }
+
+    #tetris-sidebar {
+        flex-basis: 88px;
+    }
+
+    #tetris-header .game-title {
+        font-size: 1rem;
+    }
+
+    .tetris-preview-canvas {
+        width: 56px;
+        height: 56px;
+    }
+
+    .tetris-stat .stat-value {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "name": "Game Hub",
+    "short_name": "GameHub",
+    "description": "Игровой портал — Змейка и другие аркадные игры",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0a0a1a",
+    "theme_color": "#0a0a1a",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "/icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}
